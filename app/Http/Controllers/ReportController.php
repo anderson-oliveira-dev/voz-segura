@@ -6,6 +6,7 @@ use App\Models\Report;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ReportController extends Controller
 {
@@ -50,5 +51,26 @@ class ReportController extends Controller
             'created_at' => $report->created_at,
             'updated_at' => $report->updated_at,
         ]);
+    }
+
+    public function pdf(Report $report): \Illuminate\Http\Response
+    {
+        $pdf = Pdf::loadView('pdf.report', [
+            'report' => $report,
+            'categoryLabels' => [
+                'violencia_domestica' => 'Violência doméstica',
+                'furto'               => 'Furto',
+                'roubo'               => 'Roubo',
+                'trafico'             => 'Tráfico',
+                'outros'              => 'Outros',
+            ],
+            'statusLabels' => [
+                'recebido'    => 'Recebido',
+                'encaminhado' => 'Encaminhado',
+                'concluido'   => 'Concluído',
+            ],
+        ]);
+
+        return $pdf->stream("voz-segura-{$report->protocol}.pdf");
     }
 }
