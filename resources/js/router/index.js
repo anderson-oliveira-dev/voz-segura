@@ -1,19 +1,27 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import Home from '../components/Home.vue'
-import NotFound from '../components/NotFound.vue'
-
 const routes = [
     {
         path: '/',
-        name: 'Home',
-        component: Home
+        name: 'ReportForm',
+        component: () => import('../views/ReportForm.vue'),
+    },
+    {
+        path: '/protocolo/:protocol',
+        name: 'ReportStatus',
+        component: () => import('../views/ReportStatus.vue'),
+        props: true,
+    },
+    {
+        path: '/admin',
+        name: 'AdminReports',
+        component: () => import('../views/AdminReports.vue'),
     },
     {
         path: '/:pathMatch(.*)*',
         name: 'NotFound',
-        component: NotFound
-    }
+        component: () => import('../views/NotFound.vue'),
+    },
 ]
 
 const router = createRouter({
