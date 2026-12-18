@@ -3,7 +3,7 @@
     <button
         type="button"
         class="btn btn-outline-secondary btn-sm"
-        :title="theme === 'dark' ? 'Mudar para claro' : 'Mudar para escuro'"
+        v-tooltip="theme === 'dark' ? 'Mudar para claro' : 'Mudar para escuro'"
         :aria-label="theme === 'dark' ? 'Mudar para claro' : 'Mudar para escuro'"
         @click="toggleTheme"
     >

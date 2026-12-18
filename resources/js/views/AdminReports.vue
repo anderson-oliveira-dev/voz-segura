@@ -102,14 +102,14 @@
                                 <td class="text-end">
                                     <button
                                         class="btn btn-sm btn-outline-primary me-1"
-                                        title="Ver detalhes"
+                                        v-tooltip="'Ver detalhes'"
                                         @click="openDetails(r)"
                                     >
                                         <i class="bi bi-eye"></i>
                                     </button>
                                     <button
                                         class="btn btn-sm btn-outline-danger me-1"
-                                        title="Gerar PDF"
+                                        v-tooltip="'Gerar PDF'"
                                         @click="openPdf(r)"
                                     >
                                         <i class="bi bi-file-earmark-pdf"></i>
@@ -117,7 +117,7 @@
                                     <select
                                         class="form-select form-select-sm d-inline-block"
                                         style="width: auto"
-                                        title="Alterar status"
+                                        v-tooltip="'Alterar status'"
                                         :value="r.status"
                                         :disabled="updatingProtocol === r.protocol"
                                         @change="onStatusChange(r, $event)"

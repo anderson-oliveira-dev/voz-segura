@@ -34,7 +34,7 @@
                             target="_blank"
                             rel="noopener"
                             class="btn btn-sm btn-outline-danger"
-                            title="Gerar PDF"
+                            v-tooltip="'Gerar PDF'"
                         >
                             <i class="bi bi-file-earmark-pdf"></i>
                         </a>
@@ -42,7 +42,7 @@
                             class="btn btn-sm btn-outline-secondary"
                             @click="load"
                             :disabled="loading"
-                            title="Atualizar"
+                            v-tooltip="'Atualizar'"
                         >
                             <i class="bi bi-arrow-clockwise"></i> Atualizar
                         </button>
@@ -56,7 +56,7 @@
                         <button
                             class="btn btn-sm btn-link p-0"
                             @click="copyProtocol"
-                            :title="copied ? 'Copiado!' : 'Copiar'"
+                            v-tooltip="copied ? 'Copiado!' : 'Copiar'"
                         >
                             <i :class="copied ? 'bi bi-check-lg text-success' : 'bi bi-clipboard'"></i>
                         </button>
