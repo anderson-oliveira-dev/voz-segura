@@ -3,7 +3,7 @@
         <div class="container">
             <h1>🚀 Bem‑vindo ao seu projeto Laravel + Vue 3!</h1>
             <p class="subtitle">
-                Este é o seu ambiente de desenvolvimento com Docker, Vite e Vue 3.
+                Este é o seu ambiente de desenvolvimento com Docker, Vite e Vue 3. Teste
                 Tudo está pronto para você construir sua aplicação.
             </p>
 
