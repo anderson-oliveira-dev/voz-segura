@@ -100,7 +100,11 @@
                                 </td>
                                 <td class="small text-muted">{{ formatDate(r.created_at) }}</td>
                                 <td class="text-end">
-                                    <button class="btn btn-sm btn-outline-primary me-1" @click="openDetails(r)">
+                                    <button
+                                        class="btn btn-sm btn-outline-primary me-1"
+                                        title="Ver detalhes"
+                                        @click="openDetails(r)"
+                                    >
                                         <i class="bi bi-eye"></i>
                                     </button>
                                     <button
@@ -113,6 +117,7 @@
                                     <select
                                         class="form-select form-select-sm d-inline-block"
                                         style="width: auto"
+                                        title="Alterar status"
                                         :value="r.status"
                                         :disabled="updatingProtocol === r.protocol"
                                         @change="onStatusChange(r, $event)"
@@ -291,8 +296,19 @@ function goTo(p) {
     load();
 }
 
-function openPdf(report) {
-    window.open(`/api/reports/${report.protocol}/pdf`, '_blank', 'noopener');
+async function openPdf(report) {
+    try {
+        const response = await api.get(`/admin/reports/${report.protocol}/pdf`, {
+            headers: authHeaders(),
+            responseType: 'blob',
+        });
+        const blob = new Blob([response.data], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank', 'noopener');
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (e) {
+        toast.error('Não foi possível gerar o PDF', e.data?.message || 'Tente novamente.');
+    }
 }
 
 async function onStatusChange(report, event) {

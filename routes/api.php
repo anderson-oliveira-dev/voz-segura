@@ -14,4 +14,5 @@ Route::middleware('admin.basic')
     ->group(function () {
         Route::get('/reports', [AdminReportController::class, 'index']);
         Route::patch('/reports/{report}/status', [AdminReportController::class, 'updateStatus']);
+        Route::get('/reports/{report}/pdf', [AdminReportController::class, 'pdf']);
     });

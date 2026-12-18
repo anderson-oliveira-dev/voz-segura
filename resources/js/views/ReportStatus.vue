@@ -28,9 +28,25 @@
                         <i class="bi bi-clipboard-check me-2 text-primary"></i>
                         Acompanhamento
                     </h2>
-                    <button class="btn btn-sm btn-outline-secondary" @click="load" :disabled="loading">
-                        <i class="bi bi-arrow-clockwise"></i> Atualizar
-                    </button>
+                    <div class="d-flex gap-2">
+                        <a
+                            :href="`/api/reports/${report.protocol}/pdf`"
+                            target="_blank"
+                            rel="noopener"
+                            class="btn btn-sm btn-outline-danger"
+                            title="Gerar PDF"
+                        >
+                            <i class="bi bi-file-earmark-pdf"></i>
+                        </a>
+                        <button
+                            class="btn btn-sm btn-outline-secondary"
+                            @click="load"
+                            :disabled="loading"
+                            title="Atualizar"
+                        >
+                            <i class="bi bi-arrow-clockwise"></i> Atualizar
+                        </button>
+                    </div>
                 </div>
 
                 <div class="alert alert-light border mb-4">
@@ -145,7 +161,7 @@ async function load() {
         const { data } = await api.get(`/reports/${route.params.protocol}`);
         report.value = data;
     } catch (e) {
-    if (e.status === 404) {
+        if (e.status === 404) {
             notFound.value = true;
             report.value = null;
             toast.error('Protocolo não encontrado', 'Verifique o código e tente novamente.');
