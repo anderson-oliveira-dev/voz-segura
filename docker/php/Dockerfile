@@ -36,8 +36,6 @@ RUN chown -R www-data:www-data /var/www/html \
 RUN mkdir -p /var/www/.npm \
     && chown -R www-data:www-data /var/www/.npm
 
-USER www-data
-
 # Expor portas
 EXPOSE 9000
 EXPOSE 5173
