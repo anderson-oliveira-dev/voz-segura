@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
-    container_name: laravel-php
+    container_name: voz-segura-app
     volumes:
       - .:/var/www/html
       - /var/www/html/node_modules
@@ -16,7 +16,7 @@ services:
   # Servidor Web Nginx
   nginx:
     image: nginx:alpine
-    container_name: laravel-nginx
+    container_name: voz-segura-nginx
     ports:
       - "8080:80"   # Acesse via http://localhost:8080
     volumes:
@@ -30,7 +30,7 @@ services:
   # Banco de dados MySQL
   mysql:
     image: mysql:8.0
-    container_name: laravel-mysql
+    container_name: voz-segura-mysql
     ports:
       - "3306:3306"  # Expondo a porta padrão para acessar via host, se quiser
     environment:
@@ -46,7 +46,7 @@ services:
   # phpMyAdmin - Interface web para gerenciar o MySQL
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    container_name: laravel-phpmyadmin
+    container_name: voz-segura-phpmyadmin
     ports:
       - "8081:80"   # Acesse via http://localhost:8081
     environment:
