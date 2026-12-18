@@ -13,8 +13,8 @@ class AdminBasicAuth
         $user = $request->getUser();
         $pass = $request->getPassword();
 
-        $expectedUser = config('app.admin_user');
-        $expectedPass = config('app.admin_password');
+        $expectedUser = config('voz-segura.admin_user');
+        $expectedPass = config('voz-segura.admin_password');
 
         if (
             $expectedUser === null ||

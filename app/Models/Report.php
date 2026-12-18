@@ -12,6 +12,10 @@ class Report extends Model
         'city', 'neighborhood', 'status',
     ];
 
+    protected $attributes = [
+        'status' => 'recebido',
+    ];
+
     protected static function booted(): void
     {
         static::creating(function (Report $report) {
