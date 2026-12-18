@@ -13,7 +13,13 @@
                     </div>
                 </router-link>
 
-                <ThemeToggle />
+                <div class="d-flex align-items-center gap-2">
+                    <router-link to="/" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-house me-1"></i>
+                        <span class="d-none d-sm-inline">Início</span>
+                    </router-link>
+                    <ThemeToggle />
+                </div>
             </div>
         </header>
 

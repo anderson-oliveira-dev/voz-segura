@@ -85,36 +85,43 @@
                         </tr>
                         <template v-else>
                             <tr v-for="r in reports" :key="r.protocol">
-                            <td><code>{{ r.protocol }}</code></td>
-                            <td>{{ categoryLabel(r.category) }}</td>
-                            <td>
-                                <template v-if="r.city || r.neighborhood">
-                                    {{ [r.neighborhood, r.city].filter(Boolean).join(', ') }}
-                                </template>
-                                <span v-else class="text-muted">—</span>
-                            </td>
-                            <td>
-                                <span class="badge" :class="statusMeta(r.status).badge">
-                                    {{ statusMeta(r.status).label }}
-                                </span>
-                            </td>
-                            <td class="small text-muted">{{ formatDate(r.created_at) }}</td>
-                            <td class="text-end">
-                                <button class="btn btn-sm btn-outline-primary me-1" @click="openDetails(r)">
-                                    <i class="bi bi-eye"></i>
-                                </button>
-                                <select
-                                    class="form-select form-select-sm d-inline-block"
-                                    style="width: auto"
-                                    :value="r.status"
-                                    :disabled="updatingProtocol === r.protocol"
-                                    @change="onStatusChange(r, $event)"
-                                >
-                                    <option value="recebido">Recebido</option>
-                                    <option value="encaminhado">Encaminhado</option>
-                                    <option value="concluido">Concluído</option>
-                                </select>
-                            </td>
+                                <td><code>{{ r.protocol }}</code></td>
+                                <td>{{ categoryLabel(r.category) }}</td>
+                                <td>
+                                    <template v-if="r.city || r.neighborhood">
+                                        {{ [r.neighborhood, r.city].filter(Boolean).join(', ') }}
+                                    </template>
+                                    <span v-else class="text-muted">—</span>
+                                </td>
+                                <td>
+                                    <span class="badge" :class="statusMeta(r.status).badge">
+                                        {{ statusMeta(r.status).label }}
+                                    </span>
+                                </td>
+                                <td class="small text-muted">{{ formatDate(r.created_at) }}</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1" @click="openDetails(r)">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button
+                                        class="btn btn-sm btn-outline-danger me-1"
+                                        title="Gerar PDF"
+                                        @click="openPdf(r)"
+                                    >
+                                        <i class="bi bi-file-earmark-pdf"></i>
+                                    </button>
+                                    <select
+                                        class="form-select form-select-sm d-inline-block"
+                                        style="width: auto"
+                                        :value="r.status"
+                                        :disabled="updatingProtocol === r.protocol"
+                                        @change="onStatusChange(r, $event)"
+                                    >
+                                        <option value="recebido">Recebido</option>
+                                        <option value="encaminhado">Encaminhado</option>
+                                        <option value="concluido">Concluído</option>
+                                    </select>
+                                </td>
                             </tr>
                         </template>
                     </tbody>
@@ -282,6 +289,10 @@ function goTo(p) {
     if (p < 1 || p > lastPage.value) return;
     page.value = p;
     load();
+}
+
+function openPdf(report) {
+    window.open(`/api/reports/${report.protocol}/pdf`, '_blank', 'noopener');
 }
 
 async function onStatusChange(report, event) {

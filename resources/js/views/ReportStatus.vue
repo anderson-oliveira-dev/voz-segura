@@ -10,9 +10,14 @@
                 <i class="bi bi-search fs-1 text-muted"></i>
                 <h2 class="h5 mt-3">Protocolo não encontrado</h2>
                 <p class="text-muted">Verifique se o código foi digitado corretamente.</p>
-                <router-link to="/" class="btn btn-primary">
-                    <i class="bi bi-pencil-square me-2"></i>Enviar nova denúncia
-                </router-link>
+                <div class="d-flex gap-2 justify-content-center">
+                    <router-link to="/" class="btn btn-outline-secondary">
+                        <i class="bi bi-house me-2"></i>Início
+                    </router-link>
+                    <router-link to="/denunciar" class="btn btn-primary">
+                        <i class="bi bi-pencil-square me-2"></i>Nova denúncia
+                    </router-link>
+                </div>
             </div>
         </div>
 
@@ -71,7 +76,7 @@
         </div>
 
         <div class="text-center mt-4">
-            <router-link to="/" class="text-muted small">
+            <router-link to="/denunciar" class="text-muted small">
                 <i class="bi bi-arrow-left me-1"></i>Enviar outra denúncia
             </router-link>
         </div>
@@ -82,6 +87,9 @@
 import { ref, computed, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import api from '../services/api';
+
+import { useToast } from '../composables/useToast';
+const { toast } = useToast();
 
 const route = useRoute();
 
@@ -137,9 +145,10 @@ async function load() {
         const { data } = await api.get(`/reports/${route.params.protocol}`);
         report.value = data;
     } catch (e) {
-        if (e.status === 404) {
+    if (e.status === 404) {
             notFound.value = true;
             report.value = null;
+            toast.error('Protocolo não encontrado', 'Verifique o código e tente novamente.');
         } else {
             console.error('Erro ao consultar protocolo', e);
         }
