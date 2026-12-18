@@ -16,12 +16,19 @@ class AdminBasicAuth
         $expectedUser = config('voz-segura.admin_user');
         $expectedPass = config('voz-segura.admin_password');
 
-        if (
-            $expectedUser === null ||
-            $expectedPass === null ||
-            !hash_equals((string) $expectedUser, (string) $user) ||
-            !hash_equals((string) $expectedPass, (string) $pass)
-        ) {
+        $valid = $expectedUser !== null
+            && $expectedPass !== null
+            && hash_equals((string) $expectedUser, (string) $user)
+            && hash_equals((string) $expectedPass, (string) $pass);
+
+        if (! $valid) {
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(
+                    ['message' => 'Credenciais inválidas.'],
+                    401
+                );
+            }
+
             return response('Unauthorized', 401, [
                 'WWW-Authenticate' => 'Basic realm="Voz Segura Admin"',
             ]);

@@ -102,6 +102,9 @@ import { reactive, ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import api from '../services/api';
 
+import { useToast } from '../composables/useToast';
+const { toast } = useToast();
+
 const router = useRouter();
 
 const LABELS = {
@@ -170,6 +173,8 @@ async function submit() {
         } else {
             generalError.value =
                 e.data?.message || 'Não foi possível enviar. Tente novamente.';
+
+            toast.error('Não foi possível enviar', e.data?.message || 'Tente novamente.');
         }
     } finally {
         submitting.value = false;

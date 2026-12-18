@@ -108,7 +108,7 @@
                                     style="width: auto"
                                     :value="r.status"
                                     :disabled="updatingProtocol === r.protocol"
-                                    @change="updateStatus(r, $event.target.value)"
+                                    @change="onStatusChange(r, $event)"
                                 >
                                     <option value="recebido">Recebido</option>
                                     <option value="encaminhado">Encaminhado</option>
@@ -177,6 +177,12 @@
 <script setup>
 import { ref } from 'vue';
 import api, { basicAuthHeader } from '../services/api';
+
+import { useToast } from '../composables/useToast';
+import { useConfirm } from '../composables/useConfirm';
+
+const { toast } = useToast();
+const { confirm } = useConfirm();
 
 const CATEGORY_LABELS = {
     violencia_domestica: 'Violência doméstica',
@@ -278,8 +284,22 @@ function goTo(p) {
     load();
 }
 
-async function updateStatus(report, newStatus) {
+async function onStatusChange(report, event) {
+    const newStatus = event.target.value;
     if (newStatus === report.status) return;
+
+    const ok = await confirm({
+        title: 'Atualizar status',
+        message: `Deseja alterar o status de ${report.protocol} para "${newStatus}"?`,
+        confirmText: 'Atualizar',
+        cancelText: 'Cancelar',
+    });
+
+    if (!ok) {
+        event.target.value = report.status;
+        return;
+    }
+
     updatingProtocol.value = report.protocol;
     try {
         const { data } = await api.patch(
@@ -289,12 +309,13 @@ async function updateStatus(report, newStatus) {
         );
         report.status = data.status;
         report.updated_at = data.updated_at;
+        toast.success('Status atualizado', `${report.protocol} → ${data.status}`);
     } catch (e) {
         if (e.status === 401) {
             logout();
             loginError.value = 'Sessão expirada. Entre novamente.';
         } else {
-            alert(e.data?.message || 'Erro ao atualizar status.');
+            toast.error('Erro ao atualizar', e.data?.message || 'Tente novamente.');
             load();
         }
     } finally {
