@@ -26,11 +26,17 @@ export default defineConfig({
         tailwindcss(),
     ],
     server: {
-        proxy: {
-            '/api': {
-                target: 'http://localhost:8080',
-                changeOrigin: true,
-            },
+        host: '0.0.0.0',
+        port: 5173,
+        strictPort: true,
+        origin: 'http://localhost:5173',
+        cors: true, // necessário: browser em :8080 carrega módulos de :5173 (cross-origin)
+        hmr: {
+            host: 'localhost',
+        },
+        watch: {
+            usePolling: true,
+            interval: 1000,
         },
     },
 });
