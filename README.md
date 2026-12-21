@@ -1,298 +1,200 @@
-<div align="center">
-  <h1>🛡️ Voz Segura</h1>
-  <p>
-    <strong>Canal de denúncias anônimas</strong><br>
-    Denuncie sem se identificar. Acompanhe com um protocolo. Administre com segurança.
-  </p>
-  <p>
-    <img src="https://img.shields.io/badge/PHP-8.4-777BB4?style=flat&logo=php&logoColor=white" alt="PHP 8.4">
-    <img src="https://img.shields.io/badge/Laravel-11.x-FF2D20?style=flat&logo=laravel&logoColor=white" alt="Laravel">
-    <img src="https://img.shields.io/badge/Vue-3-4FC08D?style=flat&logo=vue.js&logoColor=white" alt="Vue 3">
-    <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat&logo=mysql&logoColor=white" alt="MySQL">
-    <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat&logo=bootstrap&logoColor=white" alt="Bootstrap 5">
-    <img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker">
-    <img src="https://img.shields.io/badge/Nginx-1.27-009639?style=flat&logo=nginx&logoColor=white" alt="Nginx">
-  </p>
-  <p>
-    <img src="https://img.shields.io/github/stars/anderson-oliveira-dev/voz-segura?style=social" alt="Stars">
-    <img src="https://img.shields.io/github/forks/anderson-oliveira-dev/voz-segura?style=social" alt="Forks">
-  </p>
-</div>
+# Voz Segura
 
----
+**Hackathon de Natal — Papo de Dev RJ · 2026**  
+**Tema:** Segurança Pública  
+**Participante:** Anderson Matheus de Oliveira Santos
+**Área de atuação:** Desenvolvedor Fullstack (Laravel, Vue, React Native)
+**Formato da entrega:** Aplicação web (SPA) 
+**Pitch:** descritivo completo com prints no documento complementar 
+**Perfil para divulgação em caso de premiação:** www.linkedin.com/in/anderson-oliveira-7b4a6020b
 
-## 📖 Sobre o projeto
+## Sobre o projeto
 
-**Voz Segura** é uma aplicação web para **registro de denúncias anônimas** de crimes. O cidadão envia uma denúncia **sem login, sem IP salvo e sem cookie de sessão**, recebe um **protocolo de 8 caracteres** para acompanhar o andamento e pode baixar um **PDF de comprovante**. Um painel administrativo protegido por **HTTP Basic Auth** permite triagem e atualização de status.
+O **Voz Segura** é uma aplicação web para registro de denúncias anônimas de crimes. A pessoa denuncia sem login, sem IP salvo e sem cookie de sessão; recebe um protocolo de 8 caracteres para acompanhar o andamento; e pode baixar um PDF de comprovante. Um painel administrativo protegido por HTTP Basic Auth permite triagem e atualização de status das denúncias.
 
-- **Problema:** vítimas de violência doméstica ou de crimes em áreas conflagradas não denunciam por medo de represália ou por falta de um canal realmente seguro e anônimo.
-- **Público:** mulheres em situação de violência, moradores de áreas de risco, qualquer cidadão que precise denunciar sem se expor.
-- **Solução:** canal web anônimo com protocolo de acompanhamento, PDF de comprovante e painel administrativo para triagem e encaminhamento.
+O problema escolhido: vítimas de violência doméstica e moradores de áreas conflagradas não denunciam por medo de represália ou por falta de um canal realmente seguro e anônimo. As pesquisas do Fórum Brasileiro de Segurança Pública mostram que a maioria das vítimas de violência não chega a uma delegacia (ver bibliografia no documento complementar).
 
----
+A solução é um canal web em que o anonimato é arquitetura, não slogan: `SESSION_DRIVER=array` (nenhum cookie de sessão emitido), sem middleware de throttle por IP (que gravaria IP em cache), protocolo aleatório de 8 caracteres (36⁸ ≈ 2,8 trilhões de combinações), e PDF público sem o texto da denúncia — apenas metadados.
 
-## 📦 Tecnologias utilizadas
+## Acesso à entrega
 
-<ul>
-  <li><strong>PHP 8.4</strong> (FPM)</li>
-  <li><strong>Laravel</strong> (API REST + SPA fallback)</li>
-  <li><strong>Vue 3</strong> + <strong>Vue Router</strong> + <strong>Axios</strong></li>
-  <li><strong>Bootstrap 5</strong> + <strong>Bootstrap Icons</strong></li>
-  <li><strong>Vite</strong> (build de assets)</li>
-  <li><strong>DomPDF</strong> (barryvdh/laravel-dompdf) para gerar o comprovante em PDF</li>
-  <li><strong>MySQL 8.0</strong></li>
-  <li><strong>Nginx</strong> (servidor web)</li>
-  <li><strong>Docker</strong> e <strong>Docker Compose</strong></li>
-</ul>
+- **Aplicação publicada na HostGator:** https://vozsegura.online/
+- **Código-fonte:** https://github.com/anderson-oliveira-dev/voz-segura  
+- **Infraestrutura (Ansible):** https://github.com/anderson-oliveira-dev/ansible-voz-segura
 
----
+> Painel administrativo: https://vozsegura.online/admin  
+> As credenciais de admin **não** estão neste documento (ver seção "Configuração e variáveis de ambiente"). Para avaliação, use as credenciais enviadas no e-mail de submissão.
 
-## ✅ Pré‑requisitos
+## Versão entregue
 
-Antes de começar, certifique‑se de ter instalado em sua máquina:
+**Identificação da versão:** commit `[f76f6e2674ec672275838e495a299b362f07f38f]` no repositório `voz-segura` (branch `main`).
 
-<ul>
-  <li><a href="https://docs.docker.com/get-docker/" target="_blank">Docker</a> (com Docker Desktop ou Docker Engine)</li>
-  <li><a href="https://docs.docker.com/compose/install/" target="_blank">Docker Compose</a> (já incluso no Docker Desktop)</li>
-  <li><a href="https://git-scm.com/" target="_blank">Git</a></li>
-</ul>
+Esta é a versão congelada para avaliação. O repositório e a aplicação permanecem acessíveis e sem alterações de 21 a 25/12/2026, conforme as regras.
 
----
+## Funcionalidades e resultados
 
-## 🚀 Como rodar localmente
+**Fluxo público (sem autenticação):**
 
-### 1. Clonar o repositório
+- Página inicial com consulta de protocolo e botão "Fazer nova denúncia"
+- Formulário com categoria (violência doméstica, furto, roubo, tráfico, outros), descrição (20–2000 caracteres), cidade e bairro (opcionais)
+- Criação da denúncia via `POST /api/reports`, com geração automática de protocolo de 8 caracteres (`strtoupper(Str::random(8))`)
+- Redirecionamento para `/protocolo/{protocol}` após o envio
+- Acompanhamento de status pelo protocolo (`recebido` → `encaminhado` → `concluido`)
+- Geração automática de PDF de comprovante ao enviar (abre em nova aba, sem bloquear popup)
+- Download do PDF a qualquer momento na tela de acompanhamento
+- Tema claro/escuro com persistência em `localStorage` (suporte nativo Bootstrap 5.3 via `data-bs-theme`)
+
+**Painel administrativo (HTTP Basic Auth):**
+
+- Login com credenciais em memória (nunca em `localStorage`/`sessionStorage`)
+- Listagem paginada de denúncias (protocolo, categoria, local, status, data)
+- Modal de detalhes com o texto completo da denúncia
+- Alteração de status com confirmação via modal customizado (sem `confirm()` nativo)
+- Geração de PDF administrativo com o texto completo (para encaminhamento)
+- Logout manual (limpa credenciais da memória)
+
+**Anonimato e privacidade:**
+
+- Nenhum IP é gravado (sem middleware de throttle por IP, sem log customizado de `REMOTE_ADDR`)
+- `SESSION_DRIVER=array` — nenhuma resposta pública emite `Set-Cookie` (verificado por teste de feature)
+- O endpoint público `GET /api/reports/{protocol}` não retorna o campo `content` — só metadados
+- O PDF público **não inclui** o texto da denúncia — só protocolo, categoria, status, local e datas
+- O texto completo (`content`) só é visível no painel admin
+
+**Qualidade e infraestrutura:**
+
+- 29 testes de feature cobrindo fluxo público, fluxo admin, anonimato, PDF, Basic Auth e validações
+- CI no GitHub Actions: roda os 29 testes com MySQL 8 real a cada push/PR na `main`
+- Build do Vite validado em job separado no CI
+- Deploy automatizado via GitHub Actions → Ansible → VPS HostGator
+- Docker Compose (nginx + php-fpm + MySQL 8) para desenvolvimento e produção
+
+## Tecnologias utilizadas
+
+- **PHP 8.4** (FPM) + **Laravel 11**
+- **Vue 3** + **Vue Router** + **Axios** (SPA)
+- **Bootstrap 5.3** + **Bootstrap Icons**
+- **Vite** (build de assets)
+- **MySQL 8.0**
+- **barryvdh/laravel-dompdf** (geração de PDF sem Node/Chrome)
+- **Nginx** (servidor web)
+- **Docker** + **Docker Compose**
+- **Ansible** (provisionamento e deploy)
+- **GitHub Actions** (CI e deploy)
+
+## Como executar e testar
+
+### Opção 1 — Acessar a aplicação publicada (mais rápido)
+
+1. Acesse https://vozsegura.online
+2. Clique em **"Fazer nova denúncia"**, preencha e envie
+3. Anote o protocolo retornado
+4. Você é redirecionado para `/protocolo/{protocol}` e um PDF abre em nova aba
+5. Acesse https://vozsegura.online/admin e faça login com as credenciais enviadas no e-mail de submissão
+6. Altere o status de uma denúncia e volte ao protocolo para ver o novo status
+
+### Opção 2 — Executar localmente com Docker
+
+Pré-requisitos: Docker + Docker Compose + Git.
 
 ```bash
-git clone git@github.com:anderson-oliveira-dev/voz-segura.git
+git clone https://github.com/anderson-oliveira-dev/voz-segura.git
 cd voz-segura
-```
 
-### 2. Configurar o ambiente
-
-```bash
 cp .env.example .env
-```
+# edite .env se quiser trocar ADMIN_PASSWORD (default: veja .env.example)
 
-O `.env.example` já está alinhado com o `docker-compose.yml` (banco `voz_segura`, user `voz_segura`, senha `secret`). Ajuste apenas o que for necessário — em especial, defina **senhas fortes** para `ADMIN_PASSWORD` e `DB_PASSWORD`:
-
-```bash
-# gerar senha forte para o admin
-openssl rand -base64 24
-```
-
-```env
-ADMIN_USER=admin
-ADMIN_PASSWORD=coloque-uma-senha-forte-aqui
-```
-
-> ⚠️ O `ADMIN_PASSWORD` é a **única barreira** entre o público e o painel administrativo. Em produção, use senha longa e diferente da senha do banco.
-
-### 3. Subir os containers
-
-```bash
 docker compose up -d --build
-```
 
-Isso irá:
-
-<ul>
-  <li>Construir a imagem PHP 8.4 com as extensões necessárias e Node 20 (para o Vite).</li>
-  <li>Baixar as imagens do Nginx, MySQL 8.0 e phpMyAdmin.</li>
-  <li>Subir os quatro containers em segundo plano (<code>app</code>, <code>nginx</code>, <code>mysql</code>, <code>phpmyadmin</code>).</li>
-  <li>Iniciar o <strong>php-fpm</strong> e o <strong>Vite dev server</strong> (porta 5173) automaticamente dentro do container <code>app</code>.</li>
-</ul>
-
-### 4. Instalar as dependências
-
-```bash
 docker compose exec app composer install
 docker compose exec app npm install
-```
-
-### 5. Gerar a chave da aplicação
-
-```bash
 docker compose exec app php artisan key:generate
-```
-
-### 6. Executar as migrações
-
-```bash
 docker compose exec app php artisan migrate
 ```
+Acesse http://localhost:8080.
 
-### 7. Acessar a aplicação
+docker compose exec app php artisan test
 
-Abra o navegador e acesse:
-<a href="http://localhost:8080" target="_blank"><strong>http://localhost:8080</strong></a>
+### Opção 3 — Rodar os testes localmente sem Docker
 
-Você verá a **Home** do Voz Segura, com a caixa de consulta de protocolo e o botão "Fazer nova denúncia".
-
-> 💡 Em desenvolvimento, os assets são servidos pelo **Vite** na porta **5173**. O `@vite(...)` do Blade aponta para essa porta via `public/hot`. Em produção (`npm run build`), os assets viram arquivos estáticos em `public/build/` e são servidos pelo próprio Nginx — o Vite não roda.
-
----
-
-## 🧭 Rotas da SPA
-
-| Rota | Componente | Descrição |
-|---|---|---|
-| `/` | `Home.vue` | Página inicial com busca de protocolo e botão para nova denúncia |
-| `/denunciar` | `ReportForm.vue` | Formulário de denúncia (categoria, descrição, cidade/bairro opcionais) |
-| `/protocolo/:protocol` | `ReportStatus.vue` | Acompanhamento do status pelo protocolo + download do PDF |
-| `/admin` | `AdminReports.vue` | Painel administrativo (Basic Auth via login em memória) |
-| `*` | `NotFound.vue` | Página de "não encontrado" |
-
----
-
-## 🔌 Endpoints da API
-
-| Método | Rota | Descrição | Auth |
-|---|---|---|---|
-| `GET` | `/api/categories` | Lista de categorias disponíveis | pública |
-| `POST` | `/api/reports` | Cria denúncia, retorna `protocol` e `status` | pública |
-| `GET` | `/api/reports/{protocol}` | Consulta status pelo protocolo (sem `content`) | pública |
-| `GET` | `/api/reports/{protocol}/pdf` | Gera PDF do comprovante (stream inline) | pública |
-| `GET` | `/api/admin/reports` | Lista paginada de denúncias (inclui `content`) | Basic Auth |
-| `PATCH` | `/api/admin/reports/{protocol}/status` | Atualiza status (`recebido` / `encaminhado` / `concluido`) | Basic Auth |
-
-**Estados do Report:** `recebido` → `encaminhado` → `concluido`
-**Categorias:** `violencia_domestica`, `furto`, `roubo`, `trafico`, `outros`
-
----
-
-## 🔐 Como funciona o anonimato
-
-O requisito central do projeto é: **quem denuncia não pode ser identificado**. Isso é garantido em várias camadas:
-
-| Camada | Como |
-|---|---|
-| **Sem login** | Rotas públicas não exigem autenticação |
-| **Sem IP salvo** | Nenhum log customizado grava `REMOTE_ADDR` ou `X-Forwarded-For`. O Laravel não grava IP por padrão. |
-| **Sem cookie de sessão** | `SESSION_DRIVER=array` — nenhum cookie é emitido nas rotas públicas. O teste `test_create_report_does_not_set_any_cookie` garante isso no CI. |
-| **Sem rate limit por IP** | O middleware `ThrottleRequests` usa IP como chave de cache — foi intencionalmente omitido para não gravar IP em disco |
-| **Protocolo aleatório** | `strtoupper(Str::random(8))` — 36⁸ ≈ 2,8 trilhões de combinações, inviável de enumerar |
-| **Content não exposto** | `GET /api/reports/{protocol}` e o PDF público **não** retornam o `content` da denúncia — só metadados. O `content` só aparece no painel admin. |
-
-> **Sobre o PDF público:** inclui protocolo, categoria, status, local (se informado) e datas — **não inclui o texto da denúncia**. Se a vítima compartilhar o protocolo com alguém de confiança, essa pessoa consegue ver o status e baixar o comprovante, mas **não** lê a denúncia. O texto só é visível para quem tem as credenciais do admin.
-
----
-
-## 🖥️ Painel administrativo
-
-### Acesso
-
-1. Com os containers em execução, abra: **http://localhost:8080/admin**
-2. Faça login com as credenciais do `.env` (`ADMIN_USER` / `ADMIN_PASSWORD`)
-3. As credenciais ficam **apenas em memória** no navegador (nunca em `localStorage`/`sessionStorage`). Fechar a aba faz o logout automático.
-
-### Funcionalidades
-
-- **Listagem paginada** de denúncias (protocolo, categoria, local, status, data de criação).
-- **Filtro por status** e **busca** na tabela.
-- **Ver detalhes** — modal com o `content` completo da denúncia.
-- **Gerar PDF** — comprovante administrativo **com** o `content` incluído.
-- **Alterar status** — select inline com confirmação via modal customizado.
-- **Logout** — botão "Sair" limpa as credenciais da memória.
-
-### Como funciona o Basic Auth no SPA
-
-O browser não carrega headers customizados em navegação top-level. Por isso, o `AdminReports.vue` monta o header `Authorization: Basic base64(user:pass)` manualmente em cada requisição via `basicAuthHeader()`. O middleware `AdminBasicAuth` valida o header e — quando a requisição é JSON (`Accept: application/json`), como no Axios — devolve **401 JSON sem `WWW-Authenticate`** para não disparar o prompt nativo do browser. Quando a requisição é navegação direta (`curl`, abrir a URL na barra de endereços), mantém o `WWW-Authenticate` para permitir o prompt nativo.
-
----
-
-## 📄 Geração de PDF
-
-O PDF do comprovante é gerado com **`barryvdh/laravel-dompdf`** (não depende de Chrome/Node/Puppeteer — funciona bem em Docker).
-
-- **Público:** `GET /api/reports/{protocol}/pdf` → `resources/views/pdf/report.blade.php` (sem `content`).
-- **Admin (opcional):** `GET /api/admin/reports/{report}/pdf` → `resources/views/pdf/admin-report.blade.php` (com `content`, protegido por Basic Auth, consumido via Axios com `responseType: 'blob'`).
-
-**Fluxo após enviar uma denúncia:** o `ReportForm.vue` abre uma aba em branco de forma **síncrona** (antes do `await`) para contornar o popup blocker, e depois redireciona essa aba para o PDF. O usuário é redirecionado na aba original para `/protocolo/{protocol}`.
-
----
-
-## 🎨 Tema claro/escuro
-
-O toggle no header alterna `data-bs-theme` no `<html>` (suporte nativo do Bootstrap 5.3+). A preferência é salva em `localStorage` sob a chave `voz-segura-theme`. Na primeira visita, segue o `prefers-color-scheme` do sistema operacional.
-
----
-
-## 🛠️ Comandos úteis
-
-<table>
-  <tr>
-    <th>Ação</th>
-    <th>Comando</th>
-  </tr>
-  <tr>
-    <td>Executar Artisan</td>
-    <td><code>docker compose exec app php artisan &lt;comando&gt;</code></td>
-  </tr>
-  <tr>
-    <td>Executar Composer</td>
-    <td><code>docker compose exec app composer &lt;comando&gt;</code></td>
-  </tr>
-  <tr>
-    <td>Executar npm</td>
-    <td><code>docker compose exec app npm &lt;comando&gt;</code></td>
-  </tr>
-  <tr>
-    <td>Acessar o container PHP</td>
-    <td><code>docker compose exec app bash</code></td>
-  </tr>
-  <tr>
-    <td>Rodar os testes</td>
-    <td><code>docker compose exec app php artisan test</code></td>
-  </tr>
-  <tr>
-    <td>Acessar o MySQL</td>
-    <td><code>docker compose exec mysql mysql -u voz_segura -p</code> (senha <code>secret</code>)</td>
-  </tr>
-  <tr>
-    <td>Parar os containers</td>
-    <td><code>docker compose down</code></td>
-  </tr>
-  <tr>
-    <td>Parar e remover volumes (⚠️ apaga dados)</td>
-    <td><code>docker compose down -v</code></td>
-  </tr>
-  <tr>
-    <td>Logs de todos os serviços</td>
-    <td><code>docker compose logs -f</code></td>
-  </tr>
-  <tr>
-    <td>Logs só do app (Vite + php-fpm)</td>
-    <td><code>docker compose logs -f app</code></td>
-  </tr>
-  <tr>
-    <td>Rebuild limpo (após mudar Dockerfile)</td>
-    <td><code>docker compose up -d --build --force-recreate</code></td>
-  </tr>
-  <tr>
-    <td>Limpar cache do Laravel</td>
-    <td><code>docker compose exec app php artisan optimize:clear</code></td>
-  </tr>
-</table>
-
----
-
-## 📁 Estrutura de diretórios relevante
+Pré-requisitos: PHP 8.4 + Composer + Node 20 + MySQL 8.
 
 ```bash
+git clone https://github.com/anderson-oliveira-dev/voz-segura.git
+cd voz-segura
+cp .env.example .env
+composer install
+php artisan key:generate
+# configure o banco no .env
+php artisan migrate
+php artisan test
+```
+
+## Percurso para avaliação
+
+Sequência curta para o avaliador conferir o resultado principal:
+
+1. Abrir a Home em https://vozsegura.online — deve ver a caixa de consulta de protocolo e o botão "Fazer nova denúncia"
+2. Enviar uma denúncia fictícia (ex.: categoria "furto", descrição com mais de 20 caracteres) — o formulário é autoexplicativo
+3. Anotar o protocolo exibido na tela seguinte e confirmar que o PDF abriu em nova aba
+4. Clicar em "Atualizar" na tela de protocolo — o status deve permanecer "Recebido"
+5. Acessar `/admin` e fazer login com as credenciais do e-mail de submissão
+6. Alterar o status da denúncia para "Encaminhado" — deve aparecer o modal de confirmação (customizado, não nativo do browser)
+7. Voltar ao protocolo e clicar em "Atualizar" — o status deve ser "Encaminhado"
+8. Abrir o botão de PDF no admin (ícone de documento na linha) — o PDF administrativo mostra o texto completo da denúncia (diferente do PDF público, que não mostra)
+9. Verificar o anonimato (opcional, DevTools): abrir Network, enviar uma denúncia e confirmar que a resposta `POST /api/reports` não tem cabeçalho `Set-Cookie`
+
+Diferenciação de dados: todas as denúncias exibidas na aplicação são fictícias, criadas pelo avaliador (ou por testes de feature com factories). Não há dados reais de pessoas, ocorrências ou estatísticas.
+
+## Configuração e variáveis de ambiente
+
+O projeto usa um arquivo `.env` (Laravel) — modelo em `.env.example`. As variáveis relevantes:
+
+| Variável | Finalidade | Obrigatória | Valor de exemplo |
+|---|---|---|---|
+| `APP_NAME` | Nome da aplicação | sim | `Voz Segura` |
+| `APP_ENV` | Ambiente | sim | `production` |
+| `APP_KEY` | Chave de criptografia do Laravel | sim (gerada com `php artisan key:generate`) | `base64:...` |
+| `APP_DEBUG` | Modo debug | sim | `false` em produção |
+| `APP_URL` | URL pública | sim | `http://localhost:8080` ou `https://vozsegura.online` |
+| `ADMIN_USER` | Usuário do Basic Auth | sim | `admin` |
+| `ADMIN_PASSWORD` | Senha do Basic Auth | sim | **(enviada no e-mail de submissão)** |
+| `DB_CONNECTION` | Driver do banco | sim | `mysql` |
+| `DB_HOST` | Host do MySQL | sim | `mysql` (Docker) ou IP do host |
+| `DB_PORT` | Porta do MySQL | sim | `3306` |
+| `DB_DATABASE` | Nome do banco | sim | `voz_segura` |
+| `DB_USERNAME` | Usuário do MySQL | sim | `voz_segura` |
+| `DB_PASSWORD` | Senha do MySQL | sim | **(enviada no e-mail de submissão)** |
+| `SESSION_DRIVER` | Driver de sessão | sim | `array` (não troque — requisito de anonimato) |
+| `CACHE_STORE` | Driver de cache | não | `file` |
+| `QUEUE_CONNECTION` | Driver de filas | não | `sync` |
+| `LOG_CHANNEL` | Canal de log | não | `daily` |
+| `LOG_LEVEL` | Nível de log | não | `warning` |
+
+**Credenciais reais** (`ADMIN_PASSWORD`, `DB_PASSWORD`, `APP_KEY`) **não** estão neste repositório nem neste documento. Foram enviadas no corpo do e-mail de submissão, junto com a URL da aplicação, para que a organização possa testar o painel admin.
+
+Se você for executar localmente, defina `ADMIN_PASSWORD` no `.env` e no `docker-compose.yml` antes de subir os containers (o middleware `AdminBasicAuth` lê de `config/voz-segura.php`, que por sua vez lê de `ADMIN_USER`/`ADMIN_PASSWORD`).
+
+## Organização do projeto
+
+```text
 voz-segura/
+├── README.md                          (este arquivo)
+├── docs/
+│   ├── perguntas-projeto.md           (4 perguntas + pitch + bibliografia)
+│   └── imagens/                       (prints usados no pitch)
 ├── app/
 │   ├── Http/
 │   │   ├── Controllers/
-│   │   │   ├── ReportController.php          # rotas públicas (store, show, pdf, categories)
-│   │   │   ├── AdminReportController.php     # rotas admin (index, updateStatus, pdf)
-│   │   │   └── SpaController.php             # fallback da SPA (evita closure no route:cache)
+│   │   │   ├── ReportController.php        (rotas públicas: store, show, pdf, categories)
+│   │   │   ├── AdminReportController.php   (rotas admin: index, updateStatus, pdf)
+│   │   │   └── SpaController.php           (fallback da SPA)
 │   │   └── Middleware/
-│   │       └── AdminBasicAuth.php            # valida ADMIN_USER/ADMIN_PASSWORD
+│   │       └── AdminBasicAuth.php          (valida ADMIN_USER/ADMIN_PASSWORD)
 │   └── Models/
-│       └── Report.php                         # protocolo gerado no creating(), route key = protocol
+│       └── Report.php                      (protocolo no creating, route key = protocol)
 ├── config/
-│   └── voz-segura.php                         # admin_user / admin_password (evita env() em runtime)
+│   └── voz-segura.php                      (admin_user / admin_password)
 ├── database/
 │   ├── migrations/..._create_reports_table.php
 │   └── factories/ReportFactory.php
@@ -306,10 +208,8 @@ voz-segura/
 │   │   │   ├── useToast.js
 │   │   │   ├── useConfirm.js
 │   │   │   └── useTheme.js
-│   │   ├── directives/
-│   │   │   └── tooltip.js
-│   │   ├── services/
-│   │   │   └── api.js                         # instância Axios (baseURL: /api)
+│   │   ├── directives/tooltip.js
+│   │   ├── services/api.js
 │   │   ├── views/
 │   │   │   ├── Home.vue
 │   │   │   ├── ReportForm.vue
@@ -319,85 +219,52 @@ voz-segura/
 │   │   ├── router/index.js
 │   │   ├── App.vue
 │   │   └── app.js
-│   ├── images/
-│   │   └── home-bg.jpg                        # background da Home (blur + véu via CSS)
+│   ├── images/background.jpeg
 │   └── views/
-│       ├── master.blade.php                   # shell da SPA
+│       ├── master.blade.php
 │       └── pdf/
-│           ├── report.blade.php               # PDF público (sem content)
-│           └── admin-report.blade.php         # PDF admin (com content)
+│           ├── report.blade.php
+│           └── admin-report.blade.php
 ├── routes/
-│   ├── api.php                                # /api/* (stateless)
-│   └── web.php                                # fallback da SPA via SpaController
-├── tests/
-│   └── Feature/
-│       ├── ReportApiTest.php                  # fluxo público + PDF (13 testes)
-│       └── AdminReportApiTest.php             # fluxo admin (12 testes)
+│   ├── api.php
+│   └── web.php
+├── tests/Feature/
+│   ├── ReportApiTest.php                   (13 testes)
+│   └── AdminReportApiTest.php              (12 testes)
 ├── docker/
-│   ├── nginx/default.conf                     # try_files para a SPA + fastcgi_pass app:9000
-│   └── php/Dockerfile                         # PHP 8.4 + Node 20 (dev: php-fpm + Vite)
-├── docker-compose.yml                         # app, nginx, mysql, phpmyadmin (dev)
-└── .env.example
+│   ├── nginx/default.conf
+│   └── php/Dockerfile
+├── docker-compose.yml
+├── .github/workflows/                      (CI e feature tests)
+├── .env.example
+└── ...arquivos padrão do Laravel
 ```
 
----
+## Documentação complementar
 
-## 🧪 Testes
+Consulte o documento de entendimento do projeto, com as respostas às quatro perguntas obrigatórias (motivação, impacto social, funcionamento e pitch) e a bibliografia com as fontes que fundamentam as informações apresentadas.
 
-O projeto tem **29 testes de feature** cobrindo os fluxos críticos:
+## Limitações e próximos passos
+### Limitações atuais:
 
-```bash
-docker compose exec app php artisan test
-```
+- Não há envio de notificação (e-mail, SMS) ao denunciante ou à equipe de triagem — o acompanhamento é manual pelo protocolo
 
-Esperado:
+- O painel admin usa HTTP Basic Auth (simples, mas sem 2FA nem trilha de auditoria das ações)
 
-```
-PASS  Tests\Feature\ReportApiTest           (13 testes)
-PASS  Tests\Feature\AdminReportApiTest      (12 testes)
-```
+- A aplicação roda em HTTP (sem HTTPS) no estágio atual — o Basic Auth viaja em base64 legível na rede; HTTPS é pré-requisito antes de divulgação pública
 
-**O que está coberto:**
+- O protocolo é a única credencial do denunciante; se perdido, não há recuperação (por design — não guardamos e-mail/telefone)
 
-- Fluxo público: criar denúncia, consultar por protocolo, validação (min/max/whitelist), 404 para protocolo inexistente
-- **Anonimato:** `POST /api/reports`, `GET /api/reports/{protocol}` e `GET /api/reports/{protocol}/pdf` **não** devolvem `Set-Cookie`
-- **Regressão do `status: null`:** o `store()` retorna `status: 'recebido'` (default do model, não do banco)
-- **Segurança do PDF:** o PDF público **não** contém o `content` da denúncia
-- **Basic Auth:** 401 sem credenciais, 401 com senha errada, 401 sem `WWW-Authenticate` em JSON (evita prompt nativo), 200 com credenciais válidas
-- **Admin:** paginação, `content` presente na listagem, atualização de status, 422 em status inválido
+- Sem integração com sistemas oficiais de segurança pública; o encaminhamento é manual
 
----
+### Próximos passos:
 
-## 🌐 Deploy em produção
+- Integração com uma API pública de dados de segurança (ex.: SINESP, dados abertos estaduais) para enriquecer o painel admin com contexto (mapa de ocorrências, séries temporais)
 
-O deploy é feito via **Ansible**, em um repositório separado:
-<a href="https://github.com/anderson-oliveira-dev/voz-segura-ansible" target="_blank"><strong>anderson-oliveira-dev/voz-segura-ansible</strong></a>
+- Segundo fator opcional para o denunciante: um "token de acesso" gerado junto com o protocolo, exigido para baixar o PDF público (evita que quem só tem o protocolo baixe o comprovante)
 
-Em produção:
+- Trilha de auditoria das ações administrativas (quem alterou o quê, quando)
 
-- **Nginx** é o único serviço exposto (porta 80).
-- **MySQL** não expõe porta para o host — acessível apenas pela rede interna Docker.
-- **Vite não roda** — `npm run build` gera `public/build/` estático, servido pelo Nginx.
-- **`APP_DEBUG=false`**, **`LOG_LEVEL=warning`** — sem stack trace vazando.
-- **`SESSION_DRIVER=array`** — sem cookies de sessão.
-- **HTTPS é pré-requisito** antes de divulgar o sistema publicamente (o Basic Auth viaja em base64 legível em HTTP).
+- Notificações por e-mail (opcional, com consentimento explícito) para atualizações de status
 
----
-
-## 🔐 Segurança
-
-- **Anonimato:** sem login, sem IP salvo, `SESSION_DRIVER=array`, protocolo aleatório de 8 chars
-- **Admin:** HTTP Basic Auth (middleware `admin.basic`); credenciais em memória no SPA (sem `localStorage`)
-- **PDF público:** não inclui o `content` da denúncia
-- **`content`:** só exposto no painel admin
-- **CSRF:** rotas `/api/*` são stateless (sem `VerifyCsrfToken`) — o Basic Auth protege o admin; as rotas públicas são idempotentes no sentido de não precisarem de sessão
-- **Sem rate limit por IP:** intencional — o `ThrottleRequests` gravaria IP em cache, violando o requisito
-- **`.env` de produção:** vive fora do Git (`files/.env.production` no projeto Ansible)
-
----
-
-## 🤝 Contribuição
-
-Sinta‑se à vontade para abrir <a href="https://github.com/anderson-oliveira-dev/voz-segura/issues">issues</a> ou pull requests caso encontre problemas ou tenha sugestões de melhoria.
-
-<div align="center"> <strong>Feito com cuidado para quem precisa ser ouvido sem se expor. 🛡️</strong> </div>
+- Rate limit sem IP: usar identificador efêmero ou prova de trabalho (proof of work) para mitigar abuso sem gravar IP
