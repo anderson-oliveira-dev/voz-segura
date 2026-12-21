@@ -27,9 +27,11 @@ A solução é um canal web em que o anonimato é arquitetura, não slogan: `SES
 
 ## Versão entregue
 
-**Identificação da versão:** commit `[f76f6e2674ec672275838e495a299b362f07f38f]` no repositório `voz-segura` (branch `main`).
+**Identificação da versão:** commit `[8d614efa0a48da72addf2e70ace7c6a7bb95de40]` no repositório `voz-segura` (branch `main`).
 
 Esta é a versão congelada para avaliação. O repositório e a aplicação permanecem acessíveis e sem alterações de 21 a 25/12/2026, conforme as regras.
+
+Obs.: Se a hash estiver diferente no repositório, é por conta do commit de atualizar documentação.
 
 ## Funcionalidades e resultados
 
